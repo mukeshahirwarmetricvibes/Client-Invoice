@@ -1,0 +1,8 @@
+venv/
+__pycache__/
+*.pyc
+.env
+uploads/
+test_auth.py
+update_hash.py
+init_db.py
