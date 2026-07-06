@@ -30,7 +30,12 @@ app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
 # CORS middleware
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[settings.FRONTEND_URL, "http://localhost:5173", "http://localhost:3000"],
+    allow_origins=[
+        settings.FRONTEND_URL, 
+        "http://localhost:5173", 
+        "http://localhost:3000",
+        "https://invoice.metricvibes.com"
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

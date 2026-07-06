@@ -1,9 +1,11 @@
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 from app.models.user import User
+from urllib.parse import quote_plus
 
 try:
-    engine = create_engine("mysql+pymysql://u432718683_Smart_Invoice:Metricvibes@2026@194.59.164.121/u432718683_Smart_Invoice")
+    encoded_pass = quote_plus("Metricvibes@2026")
+    engine = create_engine(f"mysql+pymysql://u432718683_Smart_Invoice:{encoded_pass}@194.59.164.121:3306/u432718683_Smart_Invoice")
     Session = sessionmaker(bind=engine)
     session = Session()
     
